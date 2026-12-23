@@ -1,7 +1,7 @@
 import type { Poll } from "@/lib/polls";
 
 // Shared with the skeleton, so the page does not jump
-const GRID = "grid gap-4 sm:grid-cols-2 lg:grid-cols-3";
+const GRID = "grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3";
 const CARD = "flex min-h-33 flex-col justify-between gap-3 rounded-lg border border-card-border bg-white p-5";
 
 // In UTC, so the date does not depend on the time zone of the server

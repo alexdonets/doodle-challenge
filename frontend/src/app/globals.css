@@ -6,3 +6,9 @@
   --color-brand: #275847;
   --color-brand-dark: #1c4033;
 }
+
+/* The default ring is thin and differs per browser */
+:focus-visible {
+  outline: 3px solid var(--color-brand);
+  outline-offset: 3px;
+}
