@@ -2,6 +2,7 @@
 
 @theme {
   --color-page: #f5f5f5;
+  --color-card-border: #d1d1d1;
   --color-brand: #275847;
   --color-brand-dark: #1c4033;
 }
