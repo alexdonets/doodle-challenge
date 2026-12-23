@@ -21,7 +21,18 @@ test("shows the button only after the version has loaded", async () => {
   expect(screen.queryByRole("button")).not.toBeInTheDocument();
 
   await act(async () => respond({ ok: true, json: async () => ({ version: "A" }) }));
-  expect(screen.getByRole("button", { name: "Upgrade" })).toBeInTheDocument();
+  expect(screen.getByRole("button")).toBeInTheDocument();
+});
+
+test.each([
+  ["A", "Upgrade"],
+  ["B", "Go ad-free"],
+])("shows version %s as \"%s\"", async (version, label) => {
+  fetchMock.mockResolvedValue({ ok: true, json: async () => ({ version }) });
+
+  render(<UpgradeButton />);
+
+  expect(await screen.findByRole("button")).toHaveAccessibleName(label);
 });
 
 test("asks for the version of the saved visitor", async () => {

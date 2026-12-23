@@ -4,6 +4,12 @@ import { useEffect, useState } from "react";
 import { fetchVersion, type Version } from "@/lib/experiment";
 import { getVisitorId } from "@/lib/visitorId";
 
+// Only the text differs, so a difference in clicks comes from the text
+const LABELS: Record<Version, string> = {
+  A: "Upgrade",
+  B: "Go ad-free",
+};
+
 export function UpgradeButton() {
   const [version, setVersion] = useState<Version | null>(null);
 
@@ -30,7 +36,7 @@ export function UpgradeButton() {
       type="button"
       className="h-11 shrink-0 cursor-pointer rounded-full bg-brand px-6 font-semibold text-white hover:bg-brand-dark"
     >
-      Upgrade
+      {LABELS[version]}
     </button>
   );
 }
