@@ -9,7 +9,7 @@ export type Poll = {
 
 export async function fetchPolls(): Promise<Poll[]> {
   // Without no-store, next build would load the polls and need the backend
-  const response = await fetch(POLLS_URL, { cache: "no-store" });
+  const response = await fetch(POLLS_URL, { cache: "no-store", signal: AbortSignal.timeout(5000) });
   if (!response.ok) {
     throw new Error(`Loading the polls failed with status ${response.status}`);
   }

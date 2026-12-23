@@ -1,12 +1,12 @@
 import { fetchPolls } from "./polls";
 
-test("never uses cached polls", async () => {
+test("loads fresh polls and does not wait forever", async () => {
   const fetchMock = jest.fn().mockResolvedValue({ ok: true, json: async () => [] });
   global.fetch = fetchMock;
 
   await fetchPolls();
 
-  expect(fetchMock).toHaveBeenCalledWith(expect.any(String), { cache: "no-store" });
+  expect(fetchMock).toHaveBeenCalledWith(expect.any(String), { cache: "no-store", signal: expect.any(AbortSignal) });
 });
 
 test("fails when the backend returns an error", async () => {

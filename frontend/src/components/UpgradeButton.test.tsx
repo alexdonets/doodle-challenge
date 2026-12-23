@@ -48,7 +48,9 @@ test("asks for the version of the saved visitor", async () => {
   render(<UpgradeButton />);
   await screen.findByRole("button");
 
-  expect(fetchMock).toHaveBeenCalledWith("/api/experiment-version?visitorId=visitor");
+  expect(fetchMock).toHaveBeenCalledWith("/api/experiment-version?visitorId=visitor", {
+    signal: expect.any(AbortSignal),
+  });
 });
 
 test("records once that the visitor saw the button", async () => {

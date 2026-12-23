@@ -1,7 +1,9 @@
 export type Version = "A" | "B";
 
 export async function fetchVersion(visitorId: string): Promise<Version> {
-  const response = await fetch(`/api/experiment-version?visitorId=${encodeURIComponent(visitorId)}`);
+  const response = await fetch(`/api/experiment-version?visitorId=${encodeURIComponent(visitorId)}`, {
+    signal: AbortSignal.timeout(5000),
+  });
   if (!response.ok) {
     throw new Error(`Loading the version failed with status ${response.status}`);
   }
