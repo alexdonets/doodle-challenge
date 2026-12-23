@@ -9,7 +9,7 @@ import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import tools.jackson.databind.json.JsonMapper;
 
-// Reads the file and sorts the polls by creation date, newest first. 
+// Reads the file and sorts the polls by creation date, newest first.
 // The list is cached in memory for the lifetime of the service.
 @Service
 public class PollService {

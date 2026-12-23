@@ -19,6 +19,13 @@ class PollControllerTests {
 	MockMvc mockMvc;
 
 	@Test
+	void returnsAllPolls() throws Exception {
+		mockMvc.perform(get("/api/polls"))
+			.andExpect(status().isOk())
+			.andExpect(jsonPath("$.length()").value(36));
+	}
+
+	@Test
 	void returnsOnlyIdTitleAndInitiated() throws Exception {
 		mockMvc.perform(get("/api/polls"))
 			.andExpect(status().isOk())
