@@ -63,6 +63,8 @@ class ExperimentControllerTests {
 			""", """
 			{"visitorId": "visitor"}
 			""", """
+			{"visitorId": " ", "event": "SEEN"}
+			""", """
 			{"event": "SEEN"}
 			""" })
 	void trackNeedsAVisitorIdAndAKnownEvent(String body) throws Exception {

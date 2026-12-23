@@ -31,7 +31,7 @@ public class ExperimentController {
 	@PostMapping("/api/track")
 	@ResponseStatus(HttpStatus.NO_CONTENT)
 	public void track(@RequestBody TrackRequest request) {
-		if (request.visitorId() == null || request.event() == null) {
+		if (request.visitorId() == null || request.visitorId().isBlank() || request.event() == null) {
 			throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "visitorId and event are required");
 		}
 		experimentService.track(request.visitorId(), request.event());
